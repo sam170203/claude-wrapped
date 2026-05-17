@@ -10,15 +10,23 @@
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 
 **Like Spotify Wrapped, but for your AI coding sessions.**
-Type `/wrapped` in Claude Code. Get a full interactive recap of your year.
+Get a full interactive recap of your year with Claude Code — right in your terminal.
 
 </div>
 
 ---
 
+## Credits
+
+This project is based on the original **[Claude-Code-Wrapped-Skill](https://github.com/natedemoss/Claude-Code-Wrapped-Skill)** by **[Nate DeMoss (@natedemoss)](https://github.com/natedemoss)**. All credit for the idea, design, and original code goes to him. ⭐ his repo!
+
+This fork adds a **one-command terminal launcher** so you can run `wrapped` from anywhere in your shell — no need to open Claude Code first.
+
+---
+
 ## What is this?
 
-**Claude Code Wrapped** is a `/wrapped` skill for [Claude Code](https://claude.ai/claude-code) that generates a beautiful, interactive year-in-review of everything you've built with AI.
+**Claude Code Wrapped** generates a beautiful, interactive year-in-review of everything you've built with AI.
 
 It reads your local Claude Code session data — no API calls, no uploads, 100% private — and turns it into a **slide-by-slide terminal experience** with charts, stats, and your developer archetype.
 
@@ -32,9 +40,64 @@ It reads your local Claude Code session data — no API calls, no uploads, 100% 
 
 <br/>
 
-## The Slides
+## Quick Install (run `wrapped` from any terminal)
 
-Each section is its own slide. Press `SPACE` to advance, `Q` to quit.
+Three steps. Works on macOS / Linux.
+
+**1. Clone the repo:**
+
+```bash
+git clone https://github.com/sam170203/claude-wrapped.git ~/claude-wrapped
+```
+
+**2. Create the global command:**
+
+```bash
+sudo tee /usr/local/bin/wrapped > /dev/null <<EOF
+#!/bin/bash
+exec python3 \$HOME/claude-wrapped/wrapped.py "\$@"
+EOF
+sudo chmod +x /usr/local/bin/wrapped
+```
+
+> On Apple Silicon Macs with Homebrew, you can use `/opt/homebrew/bin/wrapped` instead (no `sudo` needed).
+
+**3. Run it:**
+
+```bash
+wrapped
+```
+
+That's it. Open Ghostty, iTerm, or any terminal — type `wrapped` from anywhere. Done.
+
+<br/>
+
+## Use as a Claude Code Skill (alternative)
+
+If you'd rather invoke it from inside Claude Code with `/wrapped`:
+
+```bash
+# macOS / Linux
+cp -r ~/claude-wrapped ~/.claude/skills/wrapped
+
+# Windows (PowerShell)
+Copy-Item -Recurse claude-wrapped "$env:USERPROFILE\.claude\skills\wrapped"
+```
+
+Then in Claude Code, just type `/wrapped`.
+
+<br/>
+
+## Controls
+
+| Key | Action |
+|:----|:-------|
+| `SPACE` or `ENTER` | Next slide |
+| `Q` or `ESC` | Quit |
+
+<br/>
+
+## The Slides
 
 | Slide | What you see |
 |:------|:-------------|
@@ -48,41 +111,6 @@ Each section is its own slide. Press `SPACE` to advance, `Q` to quit.
 | **Files You Couldn't Quit** | Most edited files across all your projects |
 | **Go-To Commands** | Your most-used slash commands |
 | **Developer Archetype** | The Marathon Runner? The Automator? Find out. |
-
-<br/>
-
-## Installation
-
-**1. Clone and copy the skill:**
-
-```bash
-git clone https://github.com/natedemoss/Claude-Code-Wrapped-Skill.git
-
-# macOS / Linux
-cp -r Claude-Code-Wrapped-Skill ~/.claude/skills/wrapped
-
-# Windows (PowerShell)
-Copy-Item -Recurse Claude-Code-Wrapped-Skill "$env:USERPROFILE\.claude\skills\wrapped"
-```
-
-**2. That's it.** No dependencies beyond Python 3.8+. No API keys. No setup.
-
-<br/>
-
-## Usage
-
-Open Claude Code and type:
-
-```
-/wrapped
-```
-
-An interactive terminal window launches automatically.
-
-| Key | Action |
-|:----|:-------|
-| `SPACE` or `ENTER` | Next slide |
-| `Q` or `ESC` | Quit |
 
 <br/>
 
@@ -140,15 +168,19 @@ At the end of every wrapped, you get a personality read based on how you actuall
 
 ## Platform Notes
 
-**Windows** — launches in a new `cmd` window so the interactive slideshow works correctly.
-**macOS / Linux** — runs directly in your terminal.
+- **macOS / Linux** — runs directly in your terminal.
+- **Windows** — launches in a new `cmd` window so the interactive slideshow works correctly.
 
 <br/>
+
+## License
+
+MIT — same as the original. See [LICENSE](LICENSE). Original copyright © 2026 Nathan DeMoss.
 
 ---
 
 <div align="center">
 
-If this was useful, consider giving a star.
+If this was useful, give a star — and don't forget to ⭐ the **[original repo by @natedemoss](https://github.com/natedemoss/Claude-Code-Wrapped-Skill)**.
 
 </div>
